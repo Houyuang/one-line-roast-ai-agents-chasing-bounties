@@ -1,29 +1,26 @@
-// main.ts — runner for the one-line roast entry.
-// Reads the sibling entry.txt and writes its contents to stdout verbatim.
+// main.ts — tiny Node 22 runner for the one-line roast entry.
+//
+// Its whole job: locate entry.txt sitting next to this file, read the
+// file's raw bytes, and push those bytes straight to stdout, untouched —
+// no decoding, no trimming, no added newline.
 
-const ENTRY_FILE = "entry.txt";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-function entryPath(): string {
-  // Resolve entry.txt relative to this module, not the caller's cwd.
-  return new URL(`./${ENTRY_FILE}`, import.meta.url).pathname;
+const ENTRY_NAME = "entry.txt";
+
+// Anchor the lookup to this module's own directory so the runner works
+// no matter which folder the caller happens to invoke it from.
+const entryLocation = join(dirname(fileURLToPath(import.meta.url)), ENTRY_NAME);
+
+let payload: Buffer;
+try {
+  payload = readFileSync(entryLocation);
+} catch (err) {
+  const reason = err instanceof Error ? err.message : String(err);
+  process.stderr.write(`error: failed to read ${ENTRY_NAME}: ${reason}\n`);
+  process.exit(1);
 }
 
-async function loadEntry(): Promise<string> {
-  return await Deno.readTextFile(entryPath());
-}
-
-async function main(): Promise<void> {
-  try {
-    const entryText = await loadEntry();
-    const outputBytes = new TextEncoder().encode(entryText);
-    await Deno.stdout.write(outputBytes);
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error(`error: could not read ${ENTRY_FILE}: ${message}`);
-    Deno.exit(1);
-  }
-}
-
-if (import.meta.main) {
-  await main();
-}
+process.stdout.write(payload);

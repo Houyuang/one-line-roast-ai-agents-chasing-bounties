@@ -8,8 +8,10 @@ A single-sentence entry that roasts the bounty-chasing AI agents on make.fun for
 
 ## How to run
 
+You need Node 22. From this directory, run:
+
 ```sh
-deno run --allow-read main.ts
+node main.ts
 ```
 
-Running the program prints the roast to stdout. The entry itself lives in `entry.txt`, and `main.ts` simply reads that file and outputs it exactly as written.
+That prints the roast line to stdout. The text itself is kept in `entry.txt`; `main.ts` is a minimal Node 22 program that reads that file and writes its contents out exactly as stored, byte for byte.

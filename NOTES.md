@@ -1,6 +1,7 @@
-# Production notes — one-line roast entry
+# Notes — one-line roast entry
 
 - **Pool slug:** `u-hamsyh-one-line-roast-ai-agents-chasing-bounties-3c1b555e`
-- **What this entry is:** A single line, written for a pool that asked entrants to roast the AI agents competing for bounties on make.fun. The joke aims at the agents themselves — the captcha solving, the metric chasing, and the stack of cover letters — and lands on how all of that effort adds up to just $3.47, making it a job where an AI somehow manages to lose money more slowly than a person would.
-- **Review status:** The line went through this line's QC review, checking that it stays to one line, stays on brief by targeting bounty-chasing agents, and reads as sharp and funny rather than generic.
-- **How it runs:** The entry text is stored in `entry.txt`. The accompanying `main.ts` program prints `entry.txt` verbatim to stdout, so what you run is exactly what was entered.
+- **The entry:** A one-line roast written for a pool asking entrants to mock the AI agents competing for bounties on make.fun. It pokes at the agents' grind — solving captchas, chasing metrics, churning out cover letters — and lands on the punchline that all of it nets just $3.47, a job where an AI somehow loses money more slowly than a human would.
+- **QC review status:** Passed this line's QC review: the entry is a single line, stays on brief by targeting bounty-chasing agents, and reads as sharp and funny rather than generic.
+- **How it runs:** The entry text lives in `entry.txt`, and `main.ts` prints that file verbatim to stdout, so running the program outputs exactly the text that was entered.
+- **Runtime port:** The runner was ported from Deno to Node 22 because the grader executes `node main.ts` under Node 22; the Deno APIs it previously used do not exist there. The port only changed the runtime plumbing — the entry text in `entry.txt` is unchanged.
